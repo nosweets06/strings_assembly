@@ -1,0 +1,70 @@
+Assembly String Manipulation and Memory Alignment
+Namw: Isabelle Aldea
+Language: x86-64 Assembly (AT&T Syntax)
+Platform: Linux
+
+Project Overview:
+This project was written using string manipulation, word counting, sorting, and memory alignment calculations using x86-64 Assembly.
+
+Part 1: Strings
+For the first part, I created five strings int eh .rodata seciton and store their addresses in an array on the stack.
+Then I wrote functions to find and print the shortest strings base on character length, sort the strings from shortest to longest, and print all the strings in the new sorted order.
+I used strlen to get the length of each string.
+The checkS variable controls what gets printed, 0 prints only the shortest string, 1 print all the strings shortest ot longest.
+
+Part 2: Word Counting and Sorting
+For the second part, I worked on counting how many words are in each string (which are separated by spaces).
+I wrote functions that counts the words in a string, find the string with the fewest words, sort all strings based on their word count, and print each stirng with its word count
+The countWords function runs through each character and check if it is a space or the beginning of a new word. This function is then returned in %rax.
+The checkW variable controls what gets printed, 0 prints the string with the fewest words, 1 prints all string from fewest to most words, along with the word counts
+
+Part 3: Memory Alignment
+For the last part, I worked with command-line arguments to calculate how much memory a structure would need based on the C data types given.
+The program checks the data type names and determines their size and alignment. Then, it calculates the size of each type, how much padding is needed before each member,
+the total size of the structure, and the overall alignment of the structure.
+I created a separate function called getPadding to calculate how much padding is needed to meet the requirements.
+
+
+Functions:
+
+Function	Description
+shortString	Finds the shortest string.
+sortStrings	Sorts strings by length.
+countWords	Counts words in a string.
+shortWord	Finds the string with the fewest words.
+sortWords	Sorts strings by word count.
+printAll	Prints sorted strings or word counts.
+getPadding	Calculates memory padding.
+infomation	Calculates structure alignment information.
+
+Compilation:
+
+Compile using GCC:
+gcc -o pg6B pg6B.s
+
+Run Parts 1 and 2:
+./pg6B
+
+Run Part 3:
+./pg6B char short int float long double
+
+
+Concepts Demonstrated:
+
+x86-64 Assembly
+Register management
+Stack and memory management
+Function calls and calling conventions
+String manipulation
+Selection sorting
+Word counting
+Memory alignment and padding
+Command-line argument processing
+
+
+Project Takeaways:
+
+This project gave me more experience working with Assembly and understanding how memory is organized. I got to work with registers, stack memorym function calls,
+and sorting. The memory alignment part also helped me understand how C data types are arranged in memory and why padding is needed.
+
+Academic Project — The Ohio State University
